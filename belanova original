@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BELANOVA ORIGINAL - The Full Platform</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base Styling */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at center, #0f0a1c 0%, #05020a 100%);
+            min-height: 100vh;
+            color: #E5E7EB;
+        }
+
+        .title-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navigation Styling */
+        .nav-link {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .nav-link:hover {
+            color: #06B6D4;
+            text-shadow: 0 0 8px rgba(6, 182, 212, 0.7);
+        }
+        .nav-link.active {
+            color: #FBBF24;
+            border-bottom: 2px solid #FBBF24;
+            text-shadow: 0 0 10px rgba(251, 191, 36, 0.7);
+        }
+
+        /* Product Card Effects */
+        .product-image-container {
+            overflow: hidden;
+            border-radius: 1.5rem;
+        }
+        .product-image-container img {
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.5s;
+        }
+        .product-image-container:hover img {
+            transform: scale(1.05) rotate(-1deg);
+            filter: brightness(1.05);
+        }
+
+        /* Page Layout & Animations */
+        .page-section {
+            display: none;
+            padding-top: 4rem;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .neon-text-purple {
+            text-shadow: 0 0 5px #DDA0DD, 0 0 10px #DDA0DD;
+        }
+        .neon-text-cyan {
+            text-shadow: 0 0 5px #00FFFF, 0 0 10px #00FFFF;
+        }
+        
+        /* CTA Button Styling */
+        .cta-button {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Preview Reminder (Removed, as functionality is now confirmed) */
+        
+        /* Loading/Status Indicator */
+        #status-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            z-index: 1000;
+            transition: opacity 0.5s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body class="p-0 sm:p-0">
+
+    <!-- FIXED HEADER & NAVIGATION -->
+    <nav class="sticky top-0 z-50 bg-[#0f0a1c]/95 backdrop-blur-md shadow-xl border-b border-violet-900/50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center h-20 px-4 sm:px-8">
+            <h1 class="title-font text-3xl font-black text-yellow-300">
+                BELANOVA
+            </h1>
+            
+            <div class="flex space-x-4 sm:space-x-8 text-sm sm:text-lg font-medium uppercase tracking-wider">
+                <a class="nav-link active" data-page="home">Home</a>
+                <a class="nav-link" data-page="collection">Collection</a>
+                <a class="nav-link" data-page="lookbook">Lookbook</a>
+                <a class="nav-link" data-page="about">About</a>
+                <a class="nav-link" data-page="cart">Vault (<span id="cart-count">0</span>)</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- LOADING/STATUS INDICATOR -->
+    <div id="status-indicator" class="bg-blue-600 text-white opacity-0">
+        Initializing...
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 pb-20">
+        
+        <!-- 0. HOME PAGE (Charming Intro) -->
+        <section id="home" class="page-section">
+            <div class="grid lg:grid-cols-2 gap-10 items-center bg-[#171124] rounded-3xl p-8 sm:p-16 shadow-2xl shadow-purple-900/50">
+                <!-- Text Column -->
+                <div class="space-y-6">
+                    <h2 class="title-font text-6xl font-extrabold text-yellow-300 mb-4 tracking-tighter neon-text-purple">
+                        BELANOVA ORIGINAL
+                    </h2>
+                    <h3 class="text-3xl font-semibold text-cyan-400 uppercase tracking-widest border-l-4 border-cyan-500 pl-4">
+                        Step Into Tomorrow.
+                    </h3>
+                    <p class="text-xl leading-relaxed text-gray-300">
+                        This is where **kinetic energy meets couture.** Each product is an experience—a statement piece forged from the future.
+                    </p>
+                    <p class="text-gray-400">
+                        Elevate your every step, and let your journey be luminous.
+                    </p>
+                    
+                    <div class="pt-4">
+                        <a class="cta-button inline-block px-8 py-3 bg-yellow-500 hover:bg-yellow-400 text-black font-bold rounded-full transition duration-300 uppercase tracking-widest shadow-lg shadow-yellow-500/50" data-page="collection">
+                            Explore Collection
+                        </a>
+                    </div>
+                </div>
+                <!-- Image Column -->
+                <div class="product-image-container">
+                    <img 
+                        src="1000025517.jpg" 
+                        alt="BELANOVA ORIGINAL Cybernetic Runner Shoe" 
+                        class="w-full h-auto rounded-xl shadow-2xl shadow-purple-900/70"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <!-- 1. COLLECTION PAGE (Product Grid) -->
+        <section id="collection" class="page-section">
+            <h2 class="title-font text-5xl font-bold text-center text-cyan-400 mb-12">
+                The Core Collection
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- Card 1: Eclipse Runner -->
+                <div class="bg-[#1a102b] rounded-3xl p-6 text-center product-card border-b-4 border-violet-500 hover:border-yellow-500 transition duration-300">
+                    <div class="product-image-container mb-6">
+                        <img src="1000025517.jpg" alt="Eclipse Runner" class="w-full h-auto rounded-xl shadow-2xl shadow-purple-900/50">
+                    </div>
+                    <h3 class="text-2xl font-semibold neon-text-purple mb-2">ECLIPSE RUNNER</h3>
+                    <p class="text-3xl font-bold text-yellow-400 mb-4">$2,999.00</p>
+                    <a class="cta-button w-full inline-block py-3 bg-violet-600 hover:bg-violet-700 font-bold rounded-full transition duration-300 text-center" data-page="details">View Details</a>
+                </div>
+                <!-- Card 2: Quantum Racer (Simulated) -->
+                <div class="bg-[#1a102b] rounded-3xl p-6 text-center product-card border-b-4 border-cyan-500 hover:border-yellow-500 transition duration-300">
+                    <div class="product-image-container mb-6">
+                        <img src="https://placehold.co/600x450/111122/00FFFF?text=QUANTUM+RACER" alt="Quantum Racer" class="w-full h-auto rounded-xl shadow-2xl shadow-cyan-900/50">
+                    </div>
+                    <h3 class="text-2xl font-semibold neon-text-cyan mb-2">QUANTUM RACER</h3>
+                    <p class="text-3xl font-bold text-yellow-400 mb-4">$3,450.00</p>
+                    <a class="cta-button w-full inline-block py-3 bg-cyan-600 hover:bg-cyan-700 text-black font-bold rounded-full transition duration-300 text-center" data-page="details">View Details</a>
+                </div>
+                <!-- Card 3: Imperator Luxe (Simulated) -->
+                <div class="bg-[#1a102b] rounded-3xl p-6 text-center product-card border-b-4 border-yellow-500 hover:border-yellow-500 transition duration-300">
+                    <div class="product-image-container mb-6">
+                        <img src="https://placehold.co/600x450/050505/FFD700?text=IMPERATOR+LUXE" alt="Imperator Luxe" class="w-full h-auto rounded-xl shadow-2xl shadow-yellow-900/50">
+                    </div>
+                    <h3 class="text-2xl font-semibold text-yellow-400 mb-2">IMPERATOR LUXE</h3>
+                    <p class="text-3xl font-bold text-yellow-400 mb-4">$4,899.00</p>
+                    <a class="cta-button w-full inline-block py-3 bg-yellow-600 hover:bg-yellow-700 text-black font-bold rounded-full transition duration-300 text-center" data-page="details">View Details</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PRODUCT DETAIL PAGE (PDP) - ECLIPSE RUNNER -->
+        <section id="details" class="page-section">
+            <h2 class="title-font text-5xl font-bold text-center text-cyan-400 mb-12">
+                Eclipse Runner: Specifications
+            </h2>
+
+            <div class="grid lg:grid-cols-2 gap-10 bg-[#1a102b] p-8 rounded-3xl shadow-2xl shadow-purple-900/30">
+                
+                <!-- Image & Purchase Panel -->
+                <div class="product-image-container transition-transform duration-500">
+                    <img src="1000025517.jpg" alt="Eclipse Runner" class="w-full h-auto rounded-xl shadow-2xl shadow-purple-900/50 mb-6">
+                    
+                    <div class="space-y-4">
+                        <h3 class="text-4xl font-black text-yellow-400">$2,999.00</h3>
+                        
+                        <!-- Size Selector -->
+                        <div class="flex items-center space-x-4">
+                            <label for="size-select" class="text-lg font-semibold">Size:</label>
+                            <select id="size-select" class="bg-gray-700 border border-gray-600 rounded-lg p-2 text-white">
+                                <option>US 8</option>
+                                <option>US 9</option>
+                                <option selected>US 10</option>
+                                <option>US 11</option>
+                            </select>
+                        </div>
+
+                        <button onclick="handleAddToCart('Eclipse Runner', 2999.00)" class="cta-button w-full py-4 bg-yellow-500 hover:bg-yellow-400 text-black font-bold rounded-full uppercase text-xl transition duration-300 shadow-lg shadow-yellow-500/50">
+                            Add to Vault
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Technical Specs & Features -->
+                <div class="space-y-6">
+                    <h3 class="text-3xl font-semibold text-violet-400 border-b border-violet-700 pb-2">Technical Dossier</h3>
+                    
+                    <ul class="space-y-4 text-gray-300">
+                        <li class="flex items-start">
+                            <span class="text-cyan-400 mr-3">⚡</span> 
+                            <div>
+                                <strong class="text-white">Kineti-Charge Midsole:</strong> Patented system converts impact energy into micro-currents.
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-cyan-400 mr-3">✨</span> 
+                            <div>
+                                <strong class="text-white">Kinetic Weave Upper:</strong> Adaptive, breathable mesh with integrated fiber optic pathways for structure.
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-cyan-400 mr-3">🛡️</span> 
+                            <div>
+                                <strong class="text-white">Regal Gold Torsion Control:</strong> High-density PVD-coated external plates for maximum heel lock and stability.
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-cyan-400 mr-3">⚖️</span> 
+                            <div>
+                                <strong class="text-white">Weight:</strong> 11.5 oz (Size US 9).
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <h3 class="text-3xl font-semibold text-violet-400 border-b border-violet-700 pb-2 pt-4">In The Box</h3>
+                    <p class="text-gray-300">
+                        Includes BELANOVA shoe pair, authentication chip, charging dock (for initial full charge), and velvet dust bag.
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 3. LOOKBOOK PAGE (Addictive Style Gallery) -->
+        <section id="lookbook" class="page-section">
+            <h2 class="title-font text-5xl font-bold text-center text-purple-400 mb-10 border-b border-violet-800/50 pb-4">
+                Seen in the Sector
+            </h2>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
+                <!-- Look 1: Streetwear Edge -->
+                <div class="relative group product-image-container">
+                    <img src="https://placehold.co/400x550/110729/FFD700?text=BELANOVA+ICON+//+STREET" 
+                         alt="Model styled in metallic streetwear" 
+                         class="rounded-xl w-full h-full object-cover shadow-xl border border-violet-500/30">
+                    <p class="absolute bottom-2 left-2 text-xs font-semibold text-yellow-300 bg-black/60 p-1 rounded">#UrbanCatalyst</p>
+                </div>
+
+                <!-- Look 2: Tech-Luxe Suit -->
+                <div class="relative group product-image-container">
+                    <img src="https://placehold.co/400x550/110729/00FFFF?text=BELANOVA+ICON+//+LUXE" 
+                         alt="Model styled in dark, tailored suit" 
+                         class="rounded-xl w-full h-full object-cover shadow-xl border border-violet-500/30">
+                    <p class="absolute bottom-2 left-2 text-xs font-semibold text-cyan-400 bg-black/60 p-1 rounded">#ExecutiveEdge</p>
+                </div>
+
+                <!-- Look 3: Athleisure Performance -->
+                <div class="relative group product-image-container">
+                    <img src="https://placehold.co/400x550/110729/FF00FF?text=BELANOVA+ICON+//+KINETIC" 
+                         alt="Model styled in performance athletic wear" 
+                         class="rounded-xl w-full h-full object-cover shadow-xl border border-violet-500/30">
+                    <p class="absolute bottom-2 left-2 text-xs font-semibold text-magenta-400 bg-black/60 p-1 rounded">#VividVelocity</p>
+                </div>
+
+                <!-- Look 4: High-End Editorial -->
+                <div class="relative group hidden sm:block product-image-container">
+                    <img src="https://placehold.co/400x550/110729/FFFFFF?text=BELANOVA+ICON+//+EDITORIAL" 
+                         alt="Model styled in conceptual, high-fashion clothing" 
+                         class="rounded-xl w-full h-full object-cover shadow-xl border border-violet-500/30">
+                    <p class="absolute bottom-2 left-2 text-xs font-semibold text-gray-200 bg-black/60 p-1 rounded">#ConceptualPower</p>
+                </div>
+                
+                <!-- Look 5: Close-Up Detail -->
+                <div class="relative group hidden lg:block product-image-container">
+                    <img src="https://placehold.co/400x550/080312/FFD700?text=BELANOVA+ICON+//+DETAIL" 
+                         alt="Close-up of BELANOVA shoe on foot" 
+                         class="rounded-xl w-full h-full object-cover shadow-xl border border-violet-500/30">
+                    <p class="absolute bottom-2 left-2 text-xs font-semibold text-yellow-400 bg-black/60 p-1 rounded">#Originality</p>
+                </div>
+            </div>
+            <div class="mt-12 text-center">
+                <a class="cta-button inline-block px-8 py-3 bg-violet-600 hover:bg-violet-700 text-white font-bold rounded-full uppercase tracking-widest shadow-lg shadow-violet-500/50" data-page="collection">
+                    Shop The Icon
+                </a>
+            </div>
+        </section>
+
+
+        <!-- 4. ABOUT US PAGE -->
+        <section id="about" class="page-section">
+            <h2 class="title-font text-5xl font-bold text-center text-yellow-400 mb-12">
+                The Origin: Engineering Tomorrow
+            </h2>
+
+            <div class="grid lg:grid-cols-2 gap-10">
+                <!-- Brand Story Text -->
+                <div class="space-y-8 bg-[#1a102b] p-8 rounded-3xl shadow-2xl shadow-purple-900/30">
+                    <h3 class="text-3xl font-semibold text-violet-400 border-b border-violet-700 pb-2">
+                        The Neo-Couture Manifesto
+                    </h3>
+                    <p class="text-xl leading-relaxed text-gray-300">
+                        BELANOVA was founded on a refusal to follow trends. We saw a future where technology and luxury were inseparable—where gear was not merely functional, but a statement of innovation. Our mission is to engineer **Neo-Couture**.
+                    </p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4">
+                        <li>**Kineti-Charge System:** Perpetual energy return.</li>
+                        <li>**Regal Gold Plating:** Signifies uncompromising durability.</li>
+                    </ul>
+                </div>
+                
+                <!-- Image / Mission Quote -->
+                <div class="bg-[#1a102b] p-8 rounded-3xl flex flex-col justify-center items-center shadow-2xl shadow-cyan-900/30">
+                    <img src="https://placehold.co/600x400/102030/00FFFF?text=BELANOVA+LABS+//+TECHNICAL+BLUEPRINT" alt="Technical Blueprint" class="rounded-xl mb-6 border border-cyan-500/50">
+                    <blockquote class="text-2xl italic font-light text-center text-yellow-300 mt-4">
+                        "We don't predict the future; we engineer the pieces of it."
+                    </blockquote>
+                    <p class="mt-2 text-sm text-gray-500">— Dr. Elias Kael, BELANOVA Lead Engineer</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 5. CART PAGE (Vault) -->
+        <section id="cart" class="page-section">
+            <h2 class="title-font text-5xl font-bold text-center text-cyan-400 mb-12">
+                Your Vault Access
+            </h2>
+            
+            <div id="user-id-display" class="text-center text-lg text-gray-500 mb-6">
+                User ID: <span id="user-id-value" class="text-gray-300">Awaiting Auth...</span>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                
+                <!-- Cart Items List -->
+                <div class="lg:col-span-2 bg-[#1a102b] p-6 rounded-3xl shadow-2xl shadow-violet-900/30">
+                    <h3 class="text-3xl font-semibold text-violet-400 mb-4 border-b border-violet-700 pb-2">
+                        Items (<span id="cart-item-count-detail">0</span>)
+                    </h3>
+                    <div id="cart-items-list" class="space-y-4 min-h-[100px] text-gray-400">
+                        Initializing the Vault...
+                    </div>
+                </div>
+                
+                <!-- Order Summary -->
+                <div class="lg:col-span-1 bg-[#1a102b] p-6 rounded-3xl shadow-2xl shadow-violet-900/30 lg:sticky lg:top-24">
+                    <h3 class="
